@@ -59,9 +59,9 @@ Inventory data analysis with Python and Pandas.
 
 <picture><source media="(max-width: 640px)" srcset="assets/tools-mobile.svg"><img src="assets/tools.svg" width="100%" alt="React, TypeScript, JavaScript, Node.js, Express, FastAPI, Flask, Git, Python, PostgreSQL, MongoDB, MySQL, Pandas, Power BI, scikit-learn, TensorFlow, PyTorch and Docker."></picture>
 
-## Education and achievements
+## Achievements
 
-<picture><source media="(max-width: 640px)" srcset="assets/achievements-mobile.svg"><img src="assets/achievements.svg" width="100%" alt="Final round of Smart India Hackathon 2024. 300+ coding problems solved. IBM Generative AI certificate on Coursera. B.Tech in Computer Science, LPU 2026."></picture>
+<picture><source media="(max-width: 640px)" srcset="assets/achievements-mobile.svg"><img src="assets/achievements.svg" width="100%" alt="Smart India Hackathon 2024, final round. 300+ coding problems solved. Samsung EnnovateX 2025 entry. IBM Generative AI and IBM Python for Data Science certificates. B.Tech in Computer Science, LPU 2026."></picture>
 
 ## Learning now
 
