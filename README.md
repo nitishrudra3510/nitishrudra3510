@@ -1,6 +1,6 @@
 <a href="https://nitishrudra3510.github.io/"><picture><source media="(max-width: 640px)" srcset="assets/banner-mobile.svg"><img src="assets/banner.svg" width="100%" alt="Nitish Kumar. Full-stack developer, data analyst and AI app builder."></picture></a>
 
-I'm a Computer Science graduate who builds full-stack web apps and practical AI tools. I currently work as a Data Analyst, turning sales and inventory data into reports people can use.
+I'm a Computer Science graduate who builds full-stack web apps and practical AI tools. I recently worked as a Data Analyst, turning sales and inventory data into reports people could use. I am now looking for software and AI roles.
 
 **[Portfolio](https://nitishrudra3510.github.io/) · [LinkedIn](https://www.linkedin.com/in/nitish-rudra/) · [LeetCode](https://leetcode.com/u/nitishrudra3510/)**
 
@@ -41,7 +41,7 @@ I'm a Computer Science graduate who builds full-stack web apps and practical AI 
 <summary>Read my experience as text</summary>
 <br>
 
-**Data Analyst, Maa Saraswati Pvt. Ltd.** · Jul 2026 – now<br>
+**Data Analyst, Maa Saraswati Pvt. Ltd.** · Jul – Dec 2026<br>
 Power BI dashboards, plus reporting with SQL and Python.
 
 **Data Analyst Intern, Maa Saraswati Pvt. Ltd.** · May – Jul 2026<br>
