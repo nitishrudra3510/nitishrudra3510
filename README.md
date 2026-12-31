@@ -19,6 +19,16 @@ I'm a Computer Science graduate who builds full-stack web apps and practical AI 
 <a href="https://github.com/nitishrudra3510/robotics-fleet-monitoring-system"><img src="assets/robotics-fleet.svg" width="400" alt="Robotics Fleet Monitor: watch a simulated fleet of warehouse robots. React, FastAPI, SQLite, MQTT."></a>
 </p>
 
+## My GitHub activity
+
+<picture><source media="(max-width: 640px)" srcset="assets/calendar-mobile.svg"><img src="assets/calendar.svg" width="100%" alt="A calendar of my GitHub contributions. Busier days glow brighter."></picture>
+
+<picture><source media="(max-width: 640px)" srcset="assets/contributions-mobile.svg"><img src="assets/contributions.svg" width="100%" alt="A 3D city of my GitHub contributions. Each tile is a day, and busier days have taller buildings."></picture>
+
+<picture><source media="(max-width: 640px)" srcset="assets/timeline-mobile.svg"><img src="assets/timeline.svg" width="100%" alt="A timeline of my latest public work: commits, new projects and merged pull requests."></picture>
+
+<picture><source media="(max-width: 640px)" srcset="assets/recent-work-mobile.svg"><img src="assets/recent-work.svg" width="100%" alt="My commits, pull requests and most active repositories in the last 90 days."></picture>
+
 ## Inside one project: Event Ticket Booking
 
 <a href="https://github.com/nitishrudra3510/event-ticket-booking-system"><picture><source media="(max-width: 640px)" srcset="assets/booking-flow-mobile.svg"><img src="assets/booking-flow.svg" width="100%" alt="How a ticket gets booked: pick a seat, pay, get a QR ticket, check in. No two people can book the same seat, unpaid seats free up after 15 minutes, and each code works only once."></picture></a>
@@ -44,12 +54,6 @@ REST APIs, spam and bot detection, and database design.
 Inventory data analysis with Python and Pandas.
 
 </details>
-
-## My GitHub activity
-
-<picture><source media="(max-width: 640px)" srcset="assets/contributions-mobile.svg"><img src="assets/contributions.svg" width="100%" alt="A 3D city of my GitHub contributions. Each tile is a day, and busier days have taller buildings."></picture>
-
-<picture><source media="(max-width: 640px)" srcset="assets/recent-work-mobile.svg"><img src="assets/recent-work.svg" width="100%" alt="My commits, pull requests and most active repositories in the last 90 days."></picture>
 
 ## Tools I use
 

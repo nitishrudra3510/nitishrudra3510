@@ -1,4 +1,4 @@
-"""Draws the contribution city and recent work panels from live GitHub data.
+"""Draws the contribution city, calendar, recent work and timeline panels from live GitHub data.
 
 Runs daily in GitHub Actions. Only public activity is shown.
 Usage: python scripts/activity.py [preview.json]
@@ -26,7 +26,9 @@ def fetch():
       recent:contributionsCollection(from:$from){
         totalCommitContributions totalPullRequestContributions totalRepositoryContributions
         commitContributionsByRepository(maxRepositories:20){
-          repository{name isPrivate} contributions{totalCount}}}}}"""
+          repository{name isPrivate} contributions(first:1,orderBy:{field:OCCURRED_AT,direction:DESC}){totalCount nodes{occurredAt}}}
+        repositoryContributions(first:20,orderBy:{direction:DESC}){nodes{occurredAt repository{name isPrivate primaryLanguage{name}}}}
+        pullRequestContributions(first:100,orderBy:{direction:DESC}){nodes{occurredAt pullRequest{merged repository{name isPrivate}}}}}}}"""
     variables = {"u": USER, "from": (now - dt.timedelta(days=90)).strftime("%Y-%m-%dT%H:%M:%SZ")}
     request = urllib.request.Request(
         "https://api.github.com/graphql",
@@ -46,7 +48,29 @@ def fetch():
         "work": [[r["repository"]["name"].strip("-_ "), r["contributions"]["totalCount"]]
                  for r in recent["commitContributionsByRepository"]
                  if not r["repository"]["isPrivate"] and r["repository"]["name"] not in SKIP],
+        "events": events(recent),
     }
+
+
+def events(recent):
+    """Newest public work first: [date, kind, repository, detail]."""
+    def shown(repo):
+        return not repo["isPrivate"] and repo["name"] not in SKIP
+
+    found, merged = [], {}
+    for r in recent["commitContributionsByRepository"]:
+        if shown(r["repository"]) and r["contributions"]["nodes"]:
+            found.append([r["contributions"]["nodes"][0]["occurredAt"], "push", r["repository"]["name"], r["contributions"]["totalCount"]])
+    for n in recent["repositoryContributions"]["nodes"]:
+        if shown(n["repository"]):
+            found.append([n["occurredAt"], "new", n["repository"]["name"], (n["repository"]["primaryLanguage"] or {}).get("name", "")])
+    for n in recent["pullRequestContributions"]["nodes"]:
+        pull = n["pullRequest"]
+        if pull["merged"] and shown(pull["repository"]):
+            latest, count = merged.get(pull["repository"]["name"], ("", 0))
+            merged[pull["repository"]["name"]] = (max(latest, n["occurredAt"]), count + 1)
+    found += [[when, "pr", repo, count] for repo, (when, count) in merged.items()]
+    return [[when[:10], *rest] for when, *rest in sorted(found, key=lambda e: e[0], reverse=True)]
 
 
 def width(s, size, weight):
@@ -169,12 +193,116 @@ def work(name, w, data, phone):
     save(name, w, h, label, css, body)
 
 
+def tint(color, k):
+    """Mixes a colour into the background: 0 is background, 1 is the full colour."""
+    return "#" + "".join(f"{int(int(BG[i:i + 2], 16) * (1 - k) + int(color[i:i + 2], 16) * k):02x}" for i in (1, 3, 5))
+
+
+def calendar(name, w, h, days, cell, x0, y0, phone):
+    """Year calendar with glowing busy days, a moving wave of light and a line of monthly totals."""
+    first = dt.date.fromisoformat(days[0][0])
+    offset = (first.weekday() + 1) % 7
+    peak = max((n for _, n in days), default=0) or 1
+    size, body, glow, months = cell * .82, "", "", {}
+    columns, labels, seen = {}, "", None
+    for i, (day, n) in enumerate(days):
+        date, (week, row) = dt.date.fromisoformat(day), divmod(i + offset, 7)
+        x, y = x0 + week * cell, y0 + row * cell
+        months[(date.year, date.month)] = months.get((date.year, date.month), 0) + n
+        if date.day <= 7 and row == 0 and date.month != seen:
+            labels += text(f"{date:%b}", x, y0 - 18, 24, 700, SOFT)
+            seen = date.month
+        level = 0 if not n else 1 if n <= 2 else 2 if n <= 5 else 3 if n / peak < .6 else 4
+        fill = ["#1c272d", tint(PERI, .55), PERI, MINT, LIME][level]
+        if level >= 3:
+            c = cell * 2.6
+            glow += f'<circle class="k" style="animation-delay:{-(i % 9) * .4:.1f}s" cx="{x + size / 2:.1f}" cy="{y + size / 2:.1f}" r="{c / 2:.1f}" fill="url(#{"l" if level == 4 else "m"})"/>'
+        columns.setdefault(week, []).append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" rx="{size * .28:.1f}" fill="{fill}"/>')
+    last = max(columns)
+    grid = "".join(f'<g class="c" style="animation-delay:{week * 3.2 / (last + 1):.2f}s">{"".join(cells)}</g>' for week, cells in columns.items())
+    defs = "".join(f'<radialGradient id="{i}"><stop offset="0" stop-color="{c}" stop-opacity=".75"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>' for i, c in (("l", LIME), ("m", MINT)))
+    wide = (last + 1) * cell
+    streak = best = 0
+    for _, n in days:
+        streak = streak + 1 if n else 0
+        best = max(best, streak)
+    (year, month), top = max(months.items(), key=lambda m: m[1])
+    active = sum(1 for _, n in days if n) or 1
+    stats = [(str(top), f"in {dt.date(year, month, 1):%B}, my best month", LIME), (str(best), "days, my longest streak", MINT),
+             (f"{sum(n for _, n in days) / active:.1f}", "per active day", PERI)]
+    title = "My last 6 months" if phone else "My year in code"
+    left = 48 if phone else 56
+    body = f'<defs>{defs}</defs>' + text(title, left, 86, 46, 800) + labels + glow + grid
+    base = y0 + 7 * cell + 34
+    if phone:
+        for i, (n, label, color) in enumerate(stats):
+            y = base + 50 + i * 62
+            body += text(n, left + 92, y, 46, 800, color, "end") + text(label, left + 112, y, 27, 500, SOFT)
+    else:
+        gap = (w - 2 * left) / 3
+        for i, (n, label, color) in enumerate(stats):
+            x = left + i * gap
+            body += (f'<rect x="{x:.0f}" y="{base}" width="{gap - 20:.0f}" height="132" rx="20" fill="{color}" fill-opacity=".09" stroke="{color}" stroke-opacity=".4" stroke-width="2"/>'
+                     + text(n, x + 26, base + 66, 54, 800, color) + text(fit(label, 23, 500, gap - 68), x + 26, base + 106, 23, 500, SOFT))
+    css = (".c{animation:c 6.5s ease-in-out infinite}@keyframes c{0%,14%,100%{opacity:1}7%{opacity:.35}}"
+           ".k{animation:k 3.6s ease-in-out infinite alternate}@keyframes k{from{opacity:.35}to{opacity:1}}")
+    label = f"{title}. " + ". ".join(f"{n} {t}" for n, t, _ in stats)
+    save(name, w, h, label, css, body)
+
+
+ICONS = {
+    "push": '<circle r="7"/><path d="M-20 0H-7M7 0H20"/>',
+    "new": '<path d="M-11 -15H13V9H-7A5 5 0 0 0 -7 17H13M-11 -15V12"/>',
+    "pr": '<circle cx="-9" cy="-12" r="5"/><circle cx="-9" cy="12" r="5"/><circle cx="11" cy="12" r="5"/><path d="M-9 -7V7M11 7V-4Q11 -12 2 -12"/>',
+}
+
+
+def timeline(name, w, data, phone):
+    """Latest public work as cards on a line with a light running down it."""
+    rows = data["events"][:5 if phone else 6]
+    left, line, step = (48, 80, 142) if phone else (56, 262, 112)
+    top = 142
+    h = top + max(len(rows), 1) * step + 30
+    body = text("Latest work", left, 86, 46, 800)
+    end = top + (len(rows) - 1) * step + step / 2 - 9
+    body += f'<path d="M{line} {top + 20}V{end:.0f}" stroke="{LINE}" stroke-width="4" stroke-linecap="round"/>'
+    if len(rows) > 1:
+        body += f'<path class="r" d="M{line} {top + 20}V{end:.0f}" pathLength="100" stroke="{MINT}" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 200"/>'
+    if not rows:
+        body += text("New work coming soon", left, top + 50, 30, 500, SOFT)
+    colors = {"push": MINT, "new": LIME, "pr": PERI}
+    for i, (when, kind, repo, detail) in enumerate(rows):
+        date, color, y = dt.date.fromisoformat(when), colors[kind], top + i * step
+        mid, x = y + (step - 18) / 2, line + (52 if phone else 58)
+        s = "" if detail == 1 else "s"
+        said = {"push": f"{detail} commit{s}, most recent {date.day} {date:%b}" if phone else f"{detail} commit{s} in the last 90 days",
+                "new": "New project" + (f" in {detail}" if detail else ""),
+                "pr": f"{detail} pull request{s} merged"}[kind]
+        if phone and kind != "push":
+            said += f", {date.day} {date:%b}"
+        room = w - left - x - (28 if phone else 40)
+        body += (f'<g class="e" style="animation-delay:{i * .7:.1f}s"><rect x="{x}" y="{y}" width="{w - left - x}" height="{step - 18}" rx="20" fill="{color}" fill-opacity=".08" stroke="{color}" stroke-opacity=".38" stroke-width="2"/>'
+                 + text(fit(repo.strip("-_ "), 30, 700, room), x + (24 if phone else 30), mid - 6, 30, 700)
+                 + text(fit(said, 25, 500, room), x + (24 if phone else 30), mid + 30, 25, 500, SOFT) + "</g>")
+        if not phone:
+            body += text(f"{date.day} {date:%b}", line - 52, mid + 10, 30, 700, color, "end")
+        body += f'<circle cx="{line}" cy="{mid:.0f}" r="32" fill="{BG}" stroke="{color}" stroke-width="3"/><g transform="translate({line} {mid:.0f})" fill="none" stroke="{color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">{ICONS[kind]}</g>'
+    css = (".r{animation:r 5s linear infinite}@keyframes r{from{stroke-dashoffset:14}to{stroke-dashoffset:-100}}"
+           ".e{animation:e 6s ease-in-out infinite}@keyframes e{0%,18%,100%{transform:none}9%{transform:translateX(9px)}}")
+    save(name, w, h, "Latest work: " + ", ".join(f"{r} on {d}" for d, _, r, _ in rows), css, body)
+
+
 def main():
     data = json.loads(pathlib.Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else fetch()
     days = sorted(data["days"])
     city("contributions", 1280, 600, days, 19.4, 6.3, 62, 500, 120, False)
     recent = [d for d in days if dt.date.fromisoformat(d[0]) > dt.date.fromisoformat(days[-1][0]) - dt.timedelta(days=182)]
     city("contributions-mobile", 720, 720, recent, 19.4, 8.6, 48, 548, 150, True)
+    calendar("calendar", 1280, 512, days, 1168 / 54, 56, 146, False)
+    half = days[-(26 * 7 + (dt.date.fromisoformat(days[-1][0]).weekday() + 1) % 7 - 6):]
+    calendar("calendar-mobile", 720, 592, half, 624 / 27, 48, 146, True)
+    timeline("timeline", 1280, data, False)
+    timeline("timeline-mobile", 720, data, True)
     work("recent-work", 1280, data, False)
     work("recent-work-mobile", 720, data, True)
 
