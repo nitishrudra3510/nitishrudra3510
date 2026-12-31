@@ -1,45 +1,62 @@
-![Banner Image](https://www.simplilearn.com/ice9/free_resources_article_thumb/what_is_Data_Science.jpg)
+<a href="https://nitishrudra3510.github.io/"><picture><source media="(max-width: 640px)" srcset="assets/banner-mobile.svg"><img src="assets/banner.svg" width="100%" alt="Nitish Kumar. Full-stack developer, data analyst and AI app builder."></picture></a>
 
-# Hi, I am Nitish Kumar 👋                                                                                                        [![](https://visitcount.itsvg.in/api?id=nitishrudra3510&icon=0&color=3)](https://visitcount.itsvg.in)
+I'm a Computer Science graduate who builds full-stack web apps and practical AI tools. I currently work as a Data Analyst, turning sales and inventory data into reports people can use.
 
+**[Portfolio](https://nitishrudra3510.github.io/) · [LinkedIn](https://www.linkedin.com/in/nitish-rudra/) · [LeetCode](https://leetcode.com/u/nitishrudra3510/)**
 
-🌱 I've been on a fascinating journey through the world of data, where I've learned to explore patterns and draw insights that matter.
+## What I do
 
-💼 My GitHub is a collection of my adventures in data science. You'll find projects that showcase my knack for understanding numbers, creating statistical models, and applying them to solve real-world puzzles.
+<picture><source media="(max-width: 640px)" srcset="assets/what-i-do-mobile.svg"><img src="assets/what-i-do.svg" width="100%" alt="Build web apps with React, Node.js and FastAPI. Make data useful with SQL, Python and Power BI. Add practical AI: fraud detection, prompt safety and SQL hints."></picture>
 
-🌍 Beyond the data, I'm captivated by the impact it can have on different aspects of life. My goal is to use data science to unravel complexities, solve problems, and make informed decisions.
+## Featured projects
 
-📖 Currently, I'm diving deeper into the field, learning advanced statistical methods, and staying updated on the latest trends in data science. I believe in making the complex simple and the simple insightful.
+<p>
+<a href="https://github.com/nitishrudra3510/event-ticket-booking-system"><img src="assets/event-tickets.svg" width="400" alt="Event Ticket Booking: find events, book seats and cancel tickets. React, TypeScript, Express, PostgreSQL."></a>
+<a href="https://github.com/nitishrudra3510/project-atlas"><img src="assets/project-atlas.svg" width="400" alt="Project Atlas: search and research a directory of companies. React, TypeScript, Express, PostgreSQL."></a>
+<a href="https://github.com/nitishrudra3510/OnDevice-Fraud-Detection"><img src="assets/fraud-detection.svg" width="400" alt="On-Device Fraud Detection: spot risky behaviour without a server. Python, TensorFlow Lite, scikit-learn."></a>
+<a href="https://github.com/nitishrudra3510/CipherSQLStudio-Interactive-SQL-Learning-Platform"><img src="assets/cipher-sql.svg" width="400" alt="CipherSQLStudio: practise SQL and get hints, not answers. React, Express, PostgreSQL, MongoDB."></a>
+<a href="https://github.com/nitishrudra3510/smartguard-llm-firewall"><img src="assets/llm-firewall.svg" width="400" alt="LLM Firewall: flag unsafe prompts before they reach an AI. Python, scikit-learn, Streamlit."></a>
+<a href="https://github.com/nitishrudra3510/robotics-fleet-monitoring-system"><img src="assets/robotics-fleet.svg" width="400" alt="Robotics Fleet Monitor: watch a simulated fleet of warehouse robots. React, FastAPI, SQLite, MQTT."></a>
+</p>
 
-🤝 I'm open to collaborations and discussions on anything data-related. If you have exciting opportunities or projects, feel free to connect with me. Let's explore new challenges and create something impactful together!
+## Inside one project: Event Ticket Booking
 
-✉️ You can drop me a message at nitishrudra3510@gmail.com. Looking forward to connecting and bringing data to life!
+<a href="https://github.com/nitishrudra3510/event-ticket-booking-system"><picture><source media="(max-width: 640px)" srcset="assets/booking-flow-mobile.svg"><img src="assets/booking-flow.svg" width="100%" alt="How a ticket gets booked: pick a seat, pay, get a QR ticket, check in. No two people can book the same seat, unpaid seats free up after 15 minutes, and each code works only once."></picture></a>
 
-Happy coding! 🚀💻
+## Experience
 
+<picture><source media="(max-width: 640px)" srcset="assets/experience-mobile.svg"><img src="assets/experience.svg" width="100%" alt="Experience timeline: Data Analyst at Maa Saraswati, and earlier internships at Maa Saraswati, ITJOBXS and Lovely Professional University."></picture>
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=nitishrudra3510&theme=radical&no-frame=false&no-bg=false&margin-w=4)
+<details>
+<summary>Read my experience as text</summary>
+<br>
 
-## 🌐 Socials:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/nitish-kumar0023/) [![Quora](https://img.shields.io/badge/Quora-%23B92B27.svg?logo=Quora&logoColor=white)](https://quora.com/profile/Nitish-Kumar-17974) [![Reddit](https://img.shields.io/badge/Reddit-%23FF4500.svg?logo=Reddit&logoColor=white)](https://reddit.com/user/nitishrudra3510/) [![Stack Overflow](https://img.shields.io/badge/-Stackoverflow-FE7A16?logo=stack-overflow&logoColor=white)](https://stackoverflow.com/users/20600264/nitish-kumar) 
+**Data Analyst, Maa Saraswati Pvt. Ltd.** · Jul 2026 – now<br>
+Power BI dashboards, plus reporting with SQL and Python.
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![R](https://img.shields.io/badge/r-%23276DC3.svg?style=for-the-badge&logo=r&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)  ![Oracle](https://img.shields.io/badge/Oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white)  ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
+**Data Analyst Intern, Maa Saraswati Pvt. Ltd.** · May – Jul 2026<br>
+Data cleaning, and analysis of sales and inventory.
 
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=nitishrudra3510&theme=swift&hide_border=false&include_all_commits=true&count_private=false)     ![](https://github-readme-streak-stats.herokuapp.com/?user=nitishrudra3510&theme=swift&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=nitishrudra3510&theme=swift&hide_border=false&include_all_commits=true&count_private=false&layout=compact)
+**Analyst Intern, ITJOBXS** · Dec 2025 – May 2026<br>
+REST APIs, spam and bot detection, and database design.
 
+**Data Analyst Intern, Lovely Professional University** · Jun – Jul 2024<br>
+Inventory data analysis with Python and Pandas.
 
-## Snake eating My contribution graph
+</details>
 
-![snake gif](https://github.com/nitishrudra3510/nitishrudra3510/blob/output/github-contribution-grid-snake.svg)
+## Tools I use
 
+<picture><source media="(max-width: 640px)" srcset="assets/tools-mobile.svg"><img src="assets/tools.svg" width="100%" alt="React, TypeScript, JavaScript, Node.js, Express, FastAPI, Flask, Git, Python, PostgreSQL, MongoDB, MySQL, Pandas, Power BI, scikit-learn, TensorFlow, PyTorch and Docker."></picture>
 
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=nitishrudra3510&limit=5&theme=dark&combine_all_yearly_contributions=true)
+## Education and achievements
 
+<picture><source media="(max-width: 640px)" srcset="assets/achievements-mobile.svg"><img src="assets/achievements.svg" width="100%" alt="Final round of Smart India Hackathon 2024. 300+ coding problems solved. IBM Generative AI certificate on Coursera. B.Tech in Computer Science, LPU 2026."></picture>
 
+## Learning now
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+API design, authentication, databases and frontend performance, by building small working projects.
+
+## Contact
+
+<a href="https://www.linkedin.com/in/nitish-rudra/"><picture><source media="(max-width: 640px)" srcset="assets/contact-mobile.svg"><img src="assets/contact.svg" width="100%" alt="Let's build something. Open to software and AI roles. Message me on LinkedIn."></picture></a>
