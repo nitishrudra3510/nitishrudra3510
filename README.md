@@ -45,6 +45,12 @@ Inventory data analysis with Python and Pandas.
 
 </details>
 
+## My GitHub activity
+
+<picture><source media="(max-width: 640px)" srcset="assets/contributions-mobile.svg"><img src="assets/contributions.svg" width="100%" alt="A 3D city of my GitHub contributions. Each tile is a day, and busier days have taller buildings."></picture>
+
+<picture><source media="(max-width: 640px)" srcset="assets/recent-work-mobile.svg"><img src="assets/recent-work.svg" width="100%" alt="My commits, pull requests and most active repositories in the last 90 days."></picture>
+
 ## Tools I use
 
 <picture><source media="(max-width: 640px)" srcset="assets/tools-mobile.svg"><img src="assets/tools.svg" width="100%" alt="React, TypeScript, JavaScript, Node.js, Express, FastAPI, Flask, Git, Python, PostgreSQL, MongoDB, MySQL, Pandas, Power BI, scikit-learn, TensorFlow, PyTorch and Docker."></picture>

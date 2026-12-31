@@ -13,6 +13,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GLYPHS = json.loads((ROOT / "scripts/glyphs.json").read_text())
 USER = "nitishrudra3510"
+SKIP = {USER, "smartsupport-ai"}  # repos to leave out of the recent work panel
 BG, LINE, INK, SOFT = "#080b0e", "#26323a", "#f2f6f5", "#c3cfd2"
 MINT, LIME, PERI, CORAL = "#9df3d1", "#aef56a", "#8f9cff", "#ff8f7a"
 STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
@@ -42,9 +43,9 @@ def fetch():
         "commits": recent["totalCommitContributions"],
         "pulls": recent["totalPullRequestContributions"],
         "repos": recent["totalRepositoryContributions"],
-        "work": [[r["repository"]["name"], r["contributions"]["totalCount"]]
+        "work": [[r["repository"]["name"].strip("-_ "), r["contributions"]["totalCount"]]
                  for r in recent["commitContributionsByRepository"]
-                 if not r["repository"]["isPrivate"] and r["repository"]["name"] != USER],
+                 if not r["repository"]["isPrivate"] and r["repository"]["name"] not in SKIP],
     }
 
 
